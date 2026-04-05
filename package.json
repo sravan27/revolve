@@ -1,0 +1,36 @@
+{
+  "name": "revolve-mcp",
+  "version": "0.1.0",
+  "description": "Self-improving cold outreach writer MCP server.",
+  "type": "module",
+  "bin": {
+    "revolve-mcp": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "src/prompts",
+    "src/db/schema.sql",
+    "README.md",
+    ".env.example"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "improve": "tsx scripts/nightly-improve.ts",
+    "build": "tsc",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.29.0",
+    "@types/better-sqlite3": "^7.6.0",
+    "better-sqlite3": "^11.0.0",
+    "zod": "^3.22.0"
+  },
+  "devDependencies": {
+    "@types/node": "25.5.2",
+    "tsx": "4.21.0",
+    "typescript": "^5.4.0"
+  }
+}
